@@ -1,0 +1,10 @@
+fasttext-wheel
+transformers
+spacy
+torch
+sentencepiece
+sacremoses
+streamlit
+fastapi
+uvicorn
+pydantic

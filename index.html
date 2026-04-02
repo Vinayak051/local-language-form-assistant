@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Assistant — National Citizen Benefit Application</title>
+  <meta name="description" content="AI-powered multilingual form assistant for the National Citizen Benefit Application. Fill forms easily in your preferred language.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">
+        <span class="logo-icon">🏛️</span>
+        <span class="logo-text">Form Assistant</span>
+      </div>
+      <p class="header-tagline">National Citizen Benefit Application</p>
+    </header>
+
+    <div class="form-container">
+
+      <!-- Progress Bar -->
+      <div class="progress-bar-wrapper">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-steps">
+          <div class="progress-step active" id="pstep-1">
+            <div class="step-dot"><span class="step-num">1</span><span class="step-check">✓</span></div>
+            <span class="step-label">Identity</span>
+          </div>
+          <div class="progress-step" id="pstep-2">
+            <div class="step-dot"><span class="step-num">2</span><span class="step-check">✓</span></div>
+            <span class="step-label">Contact</span>
+          </div>
+          <div class="progress-step" id="pstep-3">
+            <div class="step-dot"><span class="step-num">3</span><span class="step-check">✓</span></div>
+            <span class="step-label">Occupation</span>
+          </div>
+          <div class="progress-step" id="pstep-4">
+            <div class="step-dot"><span class="step-num">4</span><span class="step-check">✓</span></div>
+            <span class="step-label">Family</span>
+          </div>
+          <div class="progress-step" id="pstep-5">
+            <div class="step-dot"><span class="step-num">5</span><span class="step-check">✓</span></div>
+            <span class="step-label">Bank</span>
+          </div>
+          <div class="progress-step" id="pstep-6">
+            <div class="step-dot"><span class="step-num">6</span><span class="step-check">✓</span></div>
+            <span class="step-label">Review</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="multi-step-form" novalidate>
+
+        <!-- PAGE 1 · Identity -->
+        <div class="page active" id="page-identity">
+          <div class="page-header">
+            <h1 class="page-title">Identity &amp; KYC</h1>
+            <p class="page-subtitle">Step 1 of 6 — Personal identification details</p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="applicant_name">Full Name</label>
+            <input type="text" id="applicant_name" name="applicant_name" placeholder="e.g. Ramesh Kumar Sharma" autocomplete="name">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="dob">Date of Birth</label>
+            <input type="text" id="dob" name="dob" placeholder="e.g. 15 August 1990">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="gender">Gender</label>
+            <select id="gender" name="gender">
+              <option value="" disabled selected>Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="aadhaar_number">Aadhaar Number</label>
+            <input type="text" id="aadhaar_number" name="aadhaar_number" placeholder="12-digit Aadhaar" maxlength="12" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pan_number">PAN Number <span class="optional-tag">Optional</span></label>
+            <input type="text" id="pan_number" name="pan_number" placeholder="e.g. ABCDE1234F" maxlength="10" autocomplete="off">
+          </div>
+          <div class="nav-buttons">
+            <button type="button" class="next-btn btn-primary" data-next="page-contact">Next <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <!-- PAGE 2 · Contact -->
+        <div class="page" id="page-contact">
+          <div class="page-header">
+            <h1 class="page-title">Contact &amp; Address</h1>
+            <p class="page-subtitle">Step 2 of 6 — Where you can be reached</p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="phone_number">Mobile Number</label>
+            <input type="tel" id="phone_number" name="phone_number" placeholder="10-digit mobile number" maxlength="10" autocomplete="tel">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="village_city">Village / City / Town</label>
+            <input type="text" id="village_city" name="village_city" placeholder="e.g. Patna, Varanasi" autocomplete="address-level2">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="district">District</label>
+            <input type="text" id="district" name="district" placeholder="e.g. Muzaffarpur" autocomplete="address-level3">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="state">State</label>
+            <input type="text" id="state" name="state" placeholder="e.g. Bihar" autocomplete="address-level1">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pincode">Pincode</label>
+            <input type="text" id="pincode" name="pincode" placeholder="6-digit pincode" maxlength="6" autocomplete="postal-code">
+          </div>
+          <div class="nav-buttons">
+            <button type="button" class="prev-btn btn-secondary" data-prev="page-identity"><span aria-hidden="true">←</span> Previous</button>
+            <button type="button" class="next-btn btn-primary" data-next="page-occupation">Next <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <!-- PAGE 3 · Occupation (NEW) -->
+        <div class="page" id="page-occupation">
+          <div class="page-header">
+            <h1 class="page-title">Occupation Details</h1>
+            <p class="page-subtitle">Step 3 of 6 — Your employment information</p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="occupation_type">Occupation Type</label>
+            <select id="occupation_type" name="occupation_type">
+              <option value="" disabled selected>Select Occupation Type</option>
+              <option value="Farmer">Farmer / Agriculture</option>
+              <option value="Salaried">Salaried Employee</option>
+              <option value="Self-Employed">Self-Employed / Freelancer</option>
+              <option value="Business">Business Owner</option>
+              <option value="Student">Student</option>
+              <option value="Unemployed">Unemployed</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="annual_income">Annual Income (₹) <span class="optional-tag">Optional</span></label>
+            <input type="text" id="annual_income" name="annual_income" placeholder="e.g. 120000">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="employer_farm_name">Employer / Farm Name <span class="optional-tag">Optional</span></label>
+            <input type="text" id="employer_farm_name" name="employer_farm_name" placeholder="e.g. Green Valley Farm, Tata Motors Ltd.">
+          </div>
+          <div class="nav-buttons">
+            <button type="button" class="prev-btn btn-secondary" data-prev="page-contact"><span aria-hidden="true">←</span> Previous</button>
+            <button type="button" class="next-btn btn-primary" data-next="page-family">Next <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <!-- PAGE 4 · Family (NEW) -->
+        <div class="page" id="page-family">
+          <div class="page-header">
+            <h1 class="page-title">Family Details</h1>
+            <p class="page-subtitle">Step 4 of 6 — Information about your family</p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="father_name">Father's Name</label>
+            <input type="text" id="father_name" name="father_name" placeholder="e.g. Suresh Kumar Sharma">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="mother_name">Mother's Name</label>
+            <input type="text" id="mother_name" name="mother_name" placeholder="e.g. Sunita Devi">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="num_dependents">Number of Dependents</label>
+            <input type="number" id="num_dependents" name="num_dependents" placeholder="e.g. 3" min="0" max="20">
+          </div>
+          <div class="nav-buttons">
+            <button type="button" class="prev-btn btn-secondary" data-prev="page-occupation"><span aria-hidden="true">←</span> Previous</button>
+            <button type="button" class="next-btn btn-primary" data-next="page-bank">Next <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <!-- PAGE 5 · Bank -->
+        <div class="page" id="page-bank">
+          <div class="page-header">
+            <h1 class="page-title">Bank Details</h1>
+            <p class="page-subtitle">Step 5 of 6 — Your bank account information</p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="bank_name">Bank Name</label>
+            <input type="text" id="bank_name" name="bank_name" placeholder="e.g. State Bank of India">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="account_number">Account Number</label>
+            <input type="text" id="account_number" name="account_number" placeholder="e.g. 12345678901" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ifsc_code">IFSC Code</label>
+            <input type="text" id="ifsc_code" name="ifsc_code" placeholder="e.g. SBIN0001234" maxlength="11" autocomplete="off">
+          </div>
+          <div class="nav-buttons">
+            <button type="button" class="prev-btn btn-secondary" data-prev="page-family"><span aria-hidden="true">←</span> Previous</button>
+            <button type="button" class="next-btn btn-primary" data-next="page-review">Review &amp; Submit <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <!-- PAGE 6 · Review -->
+        <div class="page" id="page-review">
+          <div class="page-header">
+            <h1 class="page-title">Review &amp; Submit</h1>
+            <p class="page-subtitle">Step 6 of 6 — Verify your details before submitting</p>
+          </div>
+          <div id="review-content"></div>
+          <div class="nav-buttons">
+            <button type="button" class="prev-btn btn-secondary" data-prev="page-bank"><span aria-hidden="true">←</span> Back</button>
+            <button type="submit" id="submit-btn" class="btn-submit">Submit Application ✓</button>
+          </div>
+        </div>
+
+      </form>
+    </div><!-- /.form-container -->
+  </div><!-- /.app-wrapper -->
+
+  <!-- AI Floater -->
+  <button id="ai-floater" aria-label="Open AI Form Assistant" title="AI Form Assistant">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" fill="currentColor"/>
+      <circle cx="8" cy="11" r="1.4" fill="white" opacity="0.85"/>
+      <circle cx="12" cy="11" r="1.4" fill="white" opacity="0.85"/>
+      <circle cx="16" cy="11" r="1.4" fill="white" opacity="0.85"/>
+    </svg>
+    <span class="floater-pulse" aria-hidden="true"></span>
+  </button>
+
+  <!-- AI Modal -->
+  <div id="ai-modal" role="dialog" aria-modal="true" aria-label="AI Form Assistant">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span class="modal-icon" aria-hidden="true">✨</span>
+        <span class="modal-title">AI Form Assistant</span>
+      </div>
+      <button id="ai-close" aria-label="Close assistant">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="step-1" class="step active">
+        <p class="step-instruction">Choose your preferred language to get started.</p>
+        <select id="lang-select">
+          <option value="en">🇬🇧 English</option>
+          <option value="hi">🇮🇳 हिंदी (Hindi)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+        </select>
+        <button type="button" id="btn-lang-next" class="action-btn">Continue <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="step-2" class="step">
+        <p id="ai-explanation" class="ai-explanation-text"></p>
+        <textarea id="ai-input" placeholder="Describe your information naturally, e.g. 'My name is Ramesh, born 15 Aug 1990, Aadhaar 123456789012...'"></textarea>
+        <button type="button" id="btn-autofill" class="action-btn">
+          <span class="btn-text">⚡ Auto Fill Form</span>
+        </button>
+        <div id="ai-spinner" class="spinner" aria-hidden="true"></div>
+        <p id="ai-error" class="ai-error-text" role="alert"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
